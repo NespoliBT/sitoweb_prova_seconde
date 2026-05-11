@@ -12,16 +12,74 @@
             .titolo:hover {
                 rotate: 360deg;
             }
+
+            .cookie {
+                transition: .2s;
+                width: 70px;
+                cursor: pointer;
+            }
+            .cookie:hover {
+                scale: 1.2;
+            }
+
+            .nonne img {
+                width: 50px;
+            }
         </style>
     </head>
     <body>
-        <h1 class="titolo" id="titolo">Hello World!</h1>
+        <h1 id="punteggio">0</h1>
+        <img src="cookie.png" class="cookie" id="cookie"/>
+        <h3>Costo nonna: 10 biscotti</h3>
+        <button id="compraNonna">Compra una nonna</button>
+        <div class="nonne" id="nonne">
+
+        </div>
+
         <script>
-            const titolo = document.getElementById("titolo")
-            
-            titolo.addEventListener("click", () => {
-                console.log("Hello world!")
+            const punteggio = document.getElementById("punteggio")
+            const cookie = document.getElementById("cookie")
+            const compraNonna = document.getElementById("compraNonna")
+            const nonne = document.getElementById("nonne")
+            let punti = 0;
+            let nonneN = 0;
+
+            cookie.addEventListener("click", () => {
+                punti++;
+                punteggio.innerHTML = punti;
+                console.log(punti);
+                
             })
+
+            compraNonna.addEventListener("click", () => {
+                if(punti >= 10) {
+                    nonneN++;
+                    punti -= 10;
+                    punteggio.innerHTML = punti;
+
+                    let nonnaEl = document.createElement("img")
+                    nonnaEl.src = "nonna.png"
+                    nonne.append(nonnaEl)
+                }
+            })
+
+            setInterval(() => {
+                punti += nonneN;
+                punteggio.innerHTML = punti;
+            }, 1000);
+
+            setInterval(() => {
+                nonneN--;
+                nonne.innerHTML = "";
+                alert("è morta una nonna!");
+                for(i = 0; i < nonneN; i++) {
+                    let nonnaEl = document.createElement("img")
+                    nonnaEl.src = "nonna.png"
+                    nonne.append(nonnaEl)
+                }
+            }, 30000);
+            
+
         </script>
     </body>
 </html>
