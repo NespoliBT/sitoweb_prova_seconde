@@ -1,0 +1,27 @@
+<html>
+    <head>
+        <title>Il mio sito web</title>
+        <style>
+            .titolo {
+                transition: 1s;
+                color: red;
+                background: blue;
+                text-align: center;
+            }
+
+            .titolo:hover {
+                rotate: 360deg;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="titolo" id="titolo">Hello World!</h1>
+        <script>
+            const titolo = document.getElementById("titolo")
+            
+            titolo.addEventListener("click", () => {
+                console.log("Hello world!")
+            })
+        </script>
+    </body>
+</html>
